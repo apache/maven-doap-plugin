@@ -20,7 +20,6 @@ package org.apache.maven.plugin.doap;
 
 import javax.inject.Inject;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -103,8 +102,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/doap-configuration.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/doap-configuration.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
 
         String readed = readFile(doapFile);
 
@@ -194,8 +193,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/doap-configuration.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/doap-configuration.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
 
         String readed = readFile(doapFile);
         assertTrue(readed.contains("<Project rdf:about=\"http://foo/about\">"));
@@ -224,8 +223,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/doap_plexus-utils.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/doap_plexus-utils.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
 
         String readed = readFile(doapFile);
 
@@ -299,8 +298,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/doap_xstream.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/doap_xstream.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
 
         String readed = readFile(doapFile);
 
@@ -356,8 +355,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/asf-doap-configuration.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/asf-doap-configuration.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
 
         String readed = readFile(doapFile);
 
@@ -397,8 +396,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/doap-extra-configuration.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/doap-extra-configuration.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
 
         String readed = readFile(doapFile);
 
@@ -490,8 +489,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/doap-configuration.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/doap-configuration.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
         return readFile(doapFile);
     }
 
@@ -513,8 +512,8 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        File doapFile = new File(getBasedir(), "target/doap_minimal.rdf");
-        assertTrue(doapFile.exists(), "Doap File was not generated!");
+        Path doapFile = Paths.get(getBasedir(), "target/doap_minimal.rdf");
+        assertTrue(Files.exists(doapFile), "Doap File was not generated!");
         assertTrue(readFile(doapFile).contains("<name>minimal</name>"));
     }
 
@@ -568,14 +567,14 @@ class DoapMojoTest {
 
         mojo.execute();
 
-        String readed = readFile(new File(getBasedir(), "target/doap-configuration.rdf"));
+        String readed = readFile(Paths.get(getBasedir(), "target/doap-configuration.rdf"));
         assertFalse(readed.contains("<SVNRepository>"));
         assertTrue(readed.contains("<GitRepository>"));
         assertTrue(readed.contains("<location rdf:resource=\"https://git.example.org/doap-plugin.git\"/>"));
         assertTrue(readed.contains("<location rdf:resource=\"https://git.example.org/doap.git\"/>"));
     }
 
-    private String readFile(File file) throws IOException {
-        return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+    private String readFile(Path file) throws IOException {
+        return new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
     }
 }
