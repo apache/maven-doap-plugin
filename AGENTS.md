@@ -83,3 +83,8 @@ These notes cover what the code and POM do not make obvious, for contributors an
 - Pull requests are squash- or rebase-merged. Release Drafter builds the release notes from pull
   request titles and labels, so the title must read as a release note and every pull request
   needs a label.
+
+## Regression checks
+
+For metadata changes, parse the generated RDF and check the affected property and its
+namespace.
